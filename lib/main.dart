@@ -91,20 +91,22 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        backgroundColor: Colors.red[50],
+        backgroundColor: Color(0xFF121212),  // Dark elegant background
         appBar: AppBar(
-          title: Text('My Favorite Marvel Movies'),
-          backgroundColor: Colors.red[600],
+          title: Text('My Favorite Marvel Movies', style: TextStyle(color: Colors.white)),
+          backgroundColor: Color(0xFF1F1F1F),  // Slightly lighter dark
           centerTitle: true,
+          elevation: 0,  // Flat, modern look
         ),
         body: ListView.builder(
           itemCount: favoriteMarvelMovies.length,
           itemBuilder: (context, index) {
             return Card(
-              margin: EdgeInsets.all(6),
-              elevation: 5,  // This creates the shadow effect
+              margin: EdgeInsets.all(8),
+              elevation: 8,  // Higher elevation for dark theme
+              color: Color(0xFF1E1E1E),  // Dark card color
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),  // Rounded corners
+                borderRadius: BorderRadius.circular(12),  // More rounded corners
               ),
               child: ListTile(
                 contentPadding: EdgeInsets.all(10),  // Extra padding inside the card
@@ -121,18 +123,25 @@ class MyApp extends StatelessWidget {
                 ),
                 title: Text(
                   favoriteMarvelMovies[index].title, 
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 18, 
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,  // White text for dark theme
+                  ),
                 ),
                 subtitle: Text(
                   '${favoriteMarvelMovies[index].year} • ${favoriteMarvelMovies[index].director}',
-                  style: TextStyle(color: Colors.grey[600]),
+                  style: TextStyle(color: Colors.grey[400]),  // Lighter gray for dark theme
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,  // Important for trailing Row
                   children: [
                     Text(
                       '${favoriteMarvelMovies[index].rating}',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,  // White text for rating
+                      ),
                     ),
                     SizedBox(width: 5),
                     Icon(Icons.star, color: Colors.amber),
