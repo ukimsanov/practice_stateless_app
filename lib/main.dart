@@ -1,5 +1,36 @@
 import 'package:flutter/material.dart';
 
+// Custom class to represent a Marvel movie
+// This is our data structure - like a blueprint for movie objects
+class MarvelMovie {
+  final String title;        // Movie name (required)
+  final int year;           // Release year (required) 
+  final String description; // Brief plot summary (required)
+  final String director;    // Director name (required)
+  final String imagePath;   // Path to poster image (required)
+  final double rating;      // Your personal rating out of 10 (required)
+  
+  // Constructor - this is how we create a new MarvelMovie object
+  // 'required' means we MUST provide these values when creating a movie
+  MarvelMovie({
+    required this.title,
+    required this.year,
+    required this.description, 
+    required this.director,
+    required this.imagePath,
+    required this.rating,
+  });
+}
+
+final List<MarvelMovie> favoriteMarvelMovies = [
+  MarvelMovie(title: 'Iron Man', year: 2008, description: 'After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil.', director: 'Jon Favreau', imagePath: 'assets/iron_man.jpeg', rating: 8.5),
+  MarvelMovie(title: 'The Avengers', year: 2012, description: 'Earth\'s mightiest heroes must come together and learn to fight as a team if they are to stop the mischievous Loki and his alien army from enslaving humanity.', director: 'Joss Whedon', imagePath: 'assets/avengers.jpeg', rating: 9.0),
+  MarvelMovie(title: 'Black Panther', year: 2018, description: 'T\'Challa, heir to the hidden but advanced kingdom of Wakanda, must step forward to lead his people into a new future and must confront a challenger from his country\'s past.', director: 'Ryan Coogler', imagePath: 'assets/black_panther.jpeg', rating: 8.8),
+  MarvelMovie(title: 'Spider-Man: No Way Home', year: 2021, description: 'With Spider-Man\'s identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter to discover what it truly means to be Spider-Man.', director: 'Jon Watts', imagePath: 'assets/spider_man_no_way_home.jpeg', rating: 8.7),
+  MarvelMovie(title: 'X-Men Origins: Wolverine', year: 2009, description: 'The story of Wolverine, a mutant with accelerated healing powers, as he embarks on a journey of self-discovery and revenge.', director: 'Gavin Hood', imagePath: 'assets/x_men_origins_wolverine.jpeg', rating: 7.0),
+  MarvelMovie(title: 'Spider-Man: Across the Spider-Verse', year: 2018, description: 'Teenager Miles Morales becomes the Spider-Man of his reality, crossing paths with five counterparts from other dimensions to stop a threat for all realities.', director: 'Bob Persichetti, Peter Ramsey, Rodney Rothman', imagePath: 'assets/spider_man_across_the_spider_verse.jpeg', rating: 8.4)
+];
+
 void main() {
   runApp(const MyApp());
 }
@@ -11,112 +42,33 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+      home: Scaffold(
+        backgroundColor: Colors.red[50],
+        appBar: AppBar(
+          title: Text('My Favorite Marvel Movies'),
+          backgroundColor: Colors.red[600],
+          centerTitle: true,
+        ),
+        body: ListView.builder(
+          itemCount: favoriteMarvelMovies.length,
+          itemBuilder: (context, index) {
+          return Container(
+            margin: EdgeInsets.all(10),
+            child: ListTile(
+              leading: Container(
+                width: 60,
+                height: 80,
+                child: Image.asset(favoriteMarvelMovies[index].imagePath, fit: BoxFit.cover),
+              ),
+              title: Text(favoriteMarvelMovies[index].title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              subtitle: Text('${favoriteMarvelMovies[index].year} • ${favoriteMarvelMovies[index].director}'),
+              trailing: Icon(Icons.star, color: Colors.amber),
             ),
-          ],
+          );
+        },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      debugShowCheckedModeBanner: false,
     );
   }
 }
