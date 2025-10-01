@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 
 // Custom class to represent a Marvel movie
-// This is our data structure - like a blueprint for movie objects
 class MarvelMovie {
-  final String title; // Movie name (required)
-  final int year; // Release year (required)
-  final String description; // Brief plot summary (required)
-  final String director; // Director name (required)
-  final String imagePath; // Path to poster image (required)
-  final double rating; // Your personal rating out of 10 (required)
+  final String title;
+  final int year;
+  final String description;
+  final String director;
+  final String imagePath;
+  final double rating;
 
   // Constructor - this is how we create a new MarvelMovie object
-  // 'required' means we MUST provide these values when creating a movie
   MarvelMovie({
     required this.title,
     required this.year,
