@@ -89,65 +89,143 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        backgroundColor: Color(0xFF121212),  // Dark elegant background
+        backgroundColor: Color(0xFF121212), // Dark elegant background
         appBar: AppBar(
-          title: Text('My Favorite Marvel Movies', style: TextStyle(color: Colors.white)),
-          backgroundColor: Color(0xFF1F1F1F),  // Slightly lighter dark
+          title: Text(
+            'Ular\'s Favorite Marvel Movies',
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Color(0xFF1F1F1F), // Slightly lighter dark
           centerTitle: true,
-          elevation: 0,  // Flat, modern look
+          elevation: 0, // Flat, modern look
         ),
-        body: ListView.builder(
-          itemCount: favoriteMarvelMovies.length,
-          itemBuilder: (context, index) {
-            return Card(
-              margin: EdgeInsets.all(8),
-              elevation: 8,  // Higher elevation for dark theme
-              color: Color(0xFF1E1E1E),  // Dark card color
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),  // More rounded corners
+        body: Column(
+          children: [
+            // Personal Introduction Card
+            Container(
+              margin: EdgeInsets.all(16),
+              child: Card(
+                color: Color(0xFF2D2D2D), // Slightly different from movie cards
+                elevation: 12, // Higher elevation to stand out
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Row(
+                    children: [
+                      // Your photo (circular)
+                      CircleAvatar(
+                        radius: 40,
+                        backgroundImage: AssetImage(
+                          'assets/images/ular_photo.jpg',
+                        ),
+                        backgroundColor: Colors
+                            .grey[800], // Fallback color if image doesn't load
+                      ),
+                      SizedBox(width: 20),
+                      // Your info
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Ular',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              'Computer Science Major',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey[300],
+                              ),
+                            ),
+                            SizedBox(height: 3),
+                            Text(
+                              'Age: 20',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[400],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              child: ListTile(
-                contentPadding: EdgeInsets.all(10),  // Extra padding inside the card
-                leading: Container(
-                  width: 60,
-                  height: 80,
-                  child: ClipRRect(  // This rounds the image corners
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      favoriteMarvelMovies[index].imagePath, 
-                      fit: BoxFit.cover,
+            ),
+            // Movies List (scrollable)
+            Expanded(
+              child: ListView.builder(
+                itemCount: favoriteMarvelMovies.length,
+                itemBuilder: (context, index) {
+                  return Card(
+                    margin: EdgeInsets.all(8),
+                    elevation: 8, // Higher elevation for dark theme
+                    color: Color(0xFF1E1E1E), // Dark card color
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        12,
+                      ), // More rounded corners
                     ),
-                  ),
-                ),
-                title: Text(
-                  favoriteMarvelMovies[index].title, 
-                  style: TextStyle(
-                    fontSize: 18, 
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,  // White text for dark theme
-                  ),
-                ),
-                subtitle: Text(
-                  '${favoriteMarvelMovies[index].year} • ${favoriteMarvelMovies[index].director}',
-                  style: TextStyle(color: Colors.grey[400]),  // Lighter gray for dark theme
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,  // Important for trailing Row
-                  children: [
-                    Text(
-                      '${favoriteMarvelMovies[index].rating}',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,  // White text for rating
+                    child: ListTile(
+                      contentPadding: EdgeInsets.all(
+                        10,
+                      ), // Extra padding inside the card
+                      leading: Container(
+                        width: 60,
+                        height: 80,
+                        child: ClipRRect(
+                          // This rounds the image corners
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.asset(
+                            favoriteMarvelMovies[index].imagePath,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      title: Text(
+                        favoriteMarvelMovies[index].title,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white, // White text for dark theme
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${favoriteMarvelMovies[index].year} • ${favoriteMarvelMovies[index].director}',
+                        style: TextStyle(
+                          color: Colors.grey[400],
+                        ), // Lighter gray for dark theme
+                      ),
+                      trailing: Row(
+                        mainAxisSize:
+                            MainAxisSize.min, // Important for trailing Row
+                        children: [
+                          Text(
+                            '${favoriteMarvelMovies[index].rating}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white, // White text for rating
+                            ),
+                          ),
+                          SizedBox(width: 5),
+                          Icon(Icons.star, color: Colors.amber),
+                        ],
                       ),
                     ),
-                    SizedBox(width: 5),
-                    Icon(Icons.star, color: Colors.amber),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
       debugShowCheckedModeBanner: false,
